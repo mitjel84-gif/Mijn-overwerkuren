@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://tessdata.projectnaptha.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>UrenSlim · 2027</title>
+<style>
+:root{color-scheme:light;--bg:#f2f5fa;--surface:#fff;--ink:#17263d;--muted:#64758c;--line:#e1e7f0;--blue:#155bd5;--blue-soft:#eaf2ff;--green:#087d53;--green-soft:#e8f7ef;--red:#bb443b;--red-soft:#fff1ef;--amber:#8b600e;--amber-soft:#fff4d8;--shadow:0 6px 24px #152b4910;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101822;--surface:#1a2535;--ink:#edf4ff;--muted:#a9b8cb;--line:#344258;--blue:#8eb8ff;--blue-soft:#203c63;--green:#78deb1;--green-soft:#1b3d34;--red:#ffb0a5;--red-soft:#442c2e;--amber:#f6d281;--amber-soft:#45391e;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue)}
+.panel,form{scroll-margin-top:155px}main{max-width:1060px;margin:0 auto;padding:24px 24px 42px}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.header-inner{max-width:1060px;margin:auto;padding:16px 24px 0}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.brand{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:780;letter-spacing:-.7px}
+.brandmark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#1761dc;color:white}
+.brandmark svg{width:24px;height:24px}
+.header-right{display:flex;align-items:center;gap:10px}
+.year{background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px}
+.settings{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 12px;border-radius:9px;min-height:42px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:630px;gap:6px}
+nav button{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 8px;min-height:49px;font-weight:650}
+nav button[aria-selected=true]{border-bottom-color:var(--blue);color:var(--blue)}
+nav svg{width:19px;height:19px;flex-shrink:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:29px;font-weight:760;letter-spacing:-.7px;line-height:1.2}
+h2{font-size:17px;font-weight:700;letter-spacing:-.24px;line-height:1.35;margin-bottom:13px}
+h3{font-size:13px;color:var(--muted);font-weight:600;line-height:1.4}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sub{font-size:13px;color:var(--muted);margin-top:5px}
+.muted{color:var(--muted);font-size:12px}
+.note{font-size:12px;color:var(--muted);margin-top:11px;line-height:1.6}
+.good{color:var(--green)}.tax{color:var(--red)}.blue{color:var(--blue)}
+.hero{background:linear-gradient(115deg,#124ebc 0%,#1b67df 60%,#2582ee);color:#fff;border-radius:18px;padding:24px 26px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 9px 30px #1255bb20}
+.hero:after{content:"";position:absolute;right:-30px;top:-105px;width:210px;height:210px;border:32px solid #ffffff15;border-radius:50%;pointer-events:none}
+.hero-label{color:#dfebff;font-size:14px;font-weight:550}
+.hero-value{font-size:43px;letter-spacing:-1.6px;font-weight:760;line-height:1.18;margin:5px 0}
+.hero-sub{font-size:12px;color:#e3efff}
+.hero-foot{border-top:1px solid #ffffff40;margin-top:16px;padding-top:13px;display:flex;gap:18px;flex-wrap:wrap}
+.hero-foot>div{flex:1;min-width:120px;color:#e3edff;font-size:12px}
+.hero-foot b{display:block;color:white;font-size:17px;font-weight:700;margin-top:2px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:14px}
+.metric,.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0;box-shadow:var(--shadow)}
+.metric .value{font-size:24px;font-weight:740;letter-spacing:-.55px;line-height:1.3;margin:7px 0 3px;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.block{margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:11px 0}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row:first-of-type{padding-top:0}
+.row>span:first-child{min-width:0}
+.row strong,.row b{font-weight:670;white-space:nowrap}
+.small{display:block;font-size:11px;color:var(--muted);line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--blue-soft);color:var(--blue);border:0;border-radius:10px;padding:11px 15px;min-height:44px;font-weight:650;text-align:center}
+.btn-primary{background:#1761dc;color:white}
+.btn-light{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-danger{background:var(--red-soft);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-wide{width:100%}
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions.end{justify-content:flex-end}
+.notice{padding:12px 14px;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-size:13px;line-height:1.55}
+.notice.warn{background:var(--amber-soft);color:var(--amber)}
+.notice.error{background:var(--red-soft);color:var(--red)}
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:7px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:650;line-height:1.35;max-width:100%}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.fields .wide{grid-column:1/-1}
+label{display:block;color:var(--muted);font-size:12px;font-weight:650;min-width:0}
+input[type=text],input[type=date],input[type=month],input[type=number],textarea,select{display:block;min-width:0;width:100%;max-width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:16px;min-height:44px}
+textarea{resize:vertical;min-height:96px}
+input[type=checkbox]{accent-color:#1761dc;width:20px;height:20px;flex-shrink:0}
+.check{display:flex;align-items:center;gap:8px;min-height:44px}
+.calc{background:var(--green-soft);color:var(--green);padding:14px;border-radius:11px;margin-top:13px}
+.calc-main{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.calc-main strong{font-size:26px;font-weight:760;letter-spacing:-.6px}
+.calc-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--ink)}
+.list{display:grid}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item-main{min-width:0}
+.item-title{font-weight:670;font-size:14px}
+.item-amt{text-align:right;font-size:16px;font-weight:730;white-space:nowrap}
+.item-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:4px;flex-wrap:wrap}
+.text-btn{border:0;background:none;color:var(--muted);font-size:12px;padding:7px;min-height:35px;border-radius:7px}
+.duty{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.duty:last-child{border-bottom:0;padding-bottom:0}
+.weekbox{background:var(--blue-soft);color:var(--blue);border-radius:10px;text-align:center;padding:7px 3px;line-height:1.2;font-size:10px;font-weight:650;flex-shrink:0}
+.weekbox b{font-size:21px;display:block}
+.duty-info{min-width:0}.duty-info b{font-size:14px;font-weight:680}
+.duty-info .badge{margin-top:4px}
+.duty-amount{text-align:right;white-space:nowrap;font-weight:700;color:var(--green)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;display:flex;margin:14px 0 7px}
+.bar>span{display:block;height:100%}
+details summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:700;min-height:34px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";font-size:22px;font-weight:400;color:var(--muted)}
+details[open] summary:after{content:"−"}
+details[open] summary{margin-bottom:12px}
+.upload-zone{border:2px dashed var(--line);border-radius:13px;background:var(--bg);padding:20px;text-align:center}
+.upload-zone input[type=file]{font:inherit;width:100%;max-width:360px;display:block;margin:10px auto 0;color:var(--ink)}
+.upload-zone input[type=file]::file-selector-button{border:0;background:#1761dc;color:white;font:inherit;font-weight:650;border-radius:8px;padding:10px 12px;margin-right:8px;cursor:pointer}
+.empty{font-size:13px;color:var(--muted);padding:12px 0}
+.status{color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:16px;max-width:600px;width:calc(100% - 24px);max-height:calc(100% - 26px);padding:21px;box-shadow:0 8px 40px #0004}
+dialog::backdrop{background:#0b15298c}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.dialog-head h2{margin:0}
+.close{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;min-width:41px;min-height:41px;font-size:21px}
+.divider{height:1px;background:var(--line);margin:17px 0}
+.progress{width:100%;height:9px;margin:10px 0 3px;accent-color:#1761dc}
+footer{color:var(--muted);max-width:1060px;margin:auto;padding:0 24px 24px;font-size:12px}
+@media(max-width:700px){main{padding:18px 14px 32px}.header-inner{padding:12px 14px 0}.brand{font-size:21px}.brandmark{width:35px;height:35px}.settings{font-size:12px;padding:8px 10px}.header-right{gap:7px}nav button{font-size:12px;gap:5px;padding:9px 3px;line-height:1.2;white-space:normal}nav svg{width:17px;height:17px}h1{font-size:25px}h2{font-size:16px}.hero{padding:20px}.hero-value{font-size:36px}.grid2{grid-template-columns:1fr;gap:12px}.metrics{gap:8px}.metric{padding:11px}.metric .value{font-size:19px}.metric h3{font-size:11px}.panel{padding:15px}.duty{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.duty-info b,.duty-amount{font-size:13px}footer{padding:0 14px 18px}.item-amt{font-size:14px}.fields{gap:9px}}
+@media(max-width:370px){.metrics{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.header-right .year{display:none}.hero-value{font-size:32px}.row{gap:8px}.duty{grid-template-columns:41px minmax(0,1fr) auto}.duty-amount{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+ <div class="brandrow"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>UrenSlim</div><div class="header-right"><span class="year">2027</span><button type="button" class="settings" id="settingsBtn">Profiel &amp; back-up</button></div></div>
+ <nav role="tablist" aria-label="UrenSlim navigatie">
+  <button type="button" role="tab" id="tab-home" aria-controls="page-home" aria-selected="true" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overzicht</button>
+  <button type="button" role="tab" id="tab-work" aria-controls="page-work" aria-selected="false" data-page="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18m-9 3v5m-2-2h4"/></svg>Uren &amp; diensten</button>
+  <button type="button" role="tab" id="tab-pay" aria-controls="page-pay" aria-selected="false" data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-6 5h3m-3 3h3"/></svg>Salaris &amp; sparen</button>
+ </nav>
+</div></header>
+<main>
+<div id="storageWarning" class="notice warn block" hidden>Opslag in deze browser werkt niet. Exporteer een back-up voordat je de pagina sluit.</div>
+<div id="appMessage" class="notice block" role="status" hidden></div>
+<section id="page-home" role="tabpanel" aria-labelledby="tab-home">
+ <div class="head"><div><h1>Jouw overzicht</h1><p class="sub">Vanaf 1 januari 2027 · alle bedragen netto, tenzij bij salariscontrole.</p></div></div>
+ <div id="setupNotice" class="panel block"><h2>Start met jouw profiel</h2><p class="muted">Importeer het persoonlijke profielbestand om je dienstrooster en rekeninstellingen in te laden. Je administratie begint leeg.</p><div class="actions"><button type="button" class="btn btn-primary" data-import>Profielbestand inladen</button><button type="button" class="btn" id="manualSetup">Zelf instellen</button></div></div>
+ <div class="hero"><p class="hero-label">Spaarpot overwerk · uitbetaald loon</p><div class="hero-value" data-out="saved">€ 0,00</div><p class="hero-sub">Daadwerkelijk als overgemaakt naar sparen geregistreerd</p><div class="hero-foot"><div>Netto overwerk op ingelezen loonstroken<b data-out="earned">€ 0,00</b></div><div>Nog te sparen na uitbetaling<b data-out="left">€ 0,00</b></div><div>Nog verwacht · maanden zonder strook<b data-out="pending">€ 0,00</b></div></div></div>
+ <div class="metrics">
+  <div class="metric"><h3>Storingsdiensten 2027</h3><div class="value good" data-out="wsdNet">€ 0,00</div><p class="muted" data-out="dutyCount">0 diensten gepland</p></div>
+  <div class="metric"><h3>Tijd voor tijd</h3><div class="value blue" data-out="tvt">0 u</div><p class="muted">Geregistreerd overwerk</p></div>
+  <div class="metric"><h3>Feestdagcompensatie</h3><div class="value blue" data-out="holidayHours">0 u</div><p class="muted">Geplande diensten, extra</p></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h2>Eerstvolgende storingsdienst</h2><div id="nextDuty"><p class="empty">Nog geen diensten ingepland.</p></div><div class="actions"><button type="button" class="btn" data-go="work">Bekijk je rooster</button></div></div>
+  <div class="panel"><h2>Laatste salarisstrook</h2><div id="lastPay"><p class="empty">Nog geen salarisstrook opgeslagen vanaf 2027.</p></div><div class="actions"><button type="button" class="btn" data-go="pay">Salarisstrook inlezen</button></div></div>
+ </div>
+ <div class="panel block"><h2>Belasting op extra inkomsten</h2><div class="row"><span>Geschat over gepland WSD</span><b class="tax" data-out="wsdTax">€ 0,00</b></div><div class="row"><span>Geschat over geregistreerde overwerktoeslagen</span><b class="tax" data-out="otTax">€ 0,00</b></div><div class="row"><span>Loonheffing volgens opgeslagen loonstroken<small class="small">Totaal reguliere én bijzondere loonheffing</small></span><b class="tax" data-out="taxActual">€ 0,00</b></div><p class="note">De totale loonheffing op je stroken is inclusief je gewone salaris; de prognoses hierboven tellen daar niet nog eens bij op.</p></div>
+ <details class="panel"><summary>Tijd voor tijd · jaarsaldo</summary><div class="fields"><label>Beginsaldo 2027 (uren)<input type="number" id="opening" min="0" max="5000" step="0.01" placeholder="Onbekend"></label><label>Opgenomen in 2027 (uren)<input type="number" id="used" min="0" max="5000" step="0.01" value="0"></label></div><div class="row"><span>Geregistreerd overwerk + geplande feestdagen<small class="small">Geen dubbel ingevoerde loonstrookuren</small></span><b data-out="plannedTVT">0 u</b></div><div class="row"><span>Verwacht eindsaldo</span><b data-out="closing">—</b></div><div class="row"><span>Naar 2028 meenemen</span><b data-out="carry">100 u max.</b></div><div class="row"><span>Netto uitbetaling mogelijk overschot<small class="small">Schatting; nog niet in spaarpot</small></span><b class="good" data-out="payout">—</b></div><p class="note">Uren die je via een salarisstrook als uitbetaalde tijd-voor-tijduren vastlegt, worden één keer van het saldo afgetrokken. Feestdagopbouw is een prognose; controleer werkelijke registratie in het urenportaal.</p></details>
+</section>
+<section id="page-work" role="tabpanel" aria-labelledby="tab-work" hidden>
+ <div class="head"><div><h1>Uren &amp; diensten</h1><p class="sub">Registreer alleen de datum en je gewerkte overuren.</p></div><span class="year">2027</span></div>
+ <div class="grid2">
+  <div class="panel"><h2>Overuren toevoegen</h2><form id="workForm"><div class="fields"><label>Datum<input type="date" id="workDate" min="2027-01-01" max="2027-12-31" required></label><label>Gewerkte overuren<input type="number" id="workHours" min="0.01" max="24" step="0.01" placeholder="Bijv. 2,5" required></label></div><p class="note">Gebruik de werkelijk gewerkte tijd zonder pauze. Splits uren die na middernacht vallen over de twee datums.</p><div class="calc" aria-live="polite"><div class="calc-main"><span>Netto toeslag<small class="small" id="workDay">Kies een datum</small></span><strong id="workNet">—</strong></div><div class="calc-meta"><span>Belasting: <b id="workTax">—</b></span><span>Tijd voor tijd: <b id="workTVT">—</b></span></div></div><div class="actions end"><button type="button" class="btn btn-light" id="cancelEdit" hidden>Annuleren</button><button type="submit" class="btn btn-primary" id="saveWork">Uren opslaan</button></div><p class="status" id="workStatus" role="status"></p></form></div>
+  <div class="panel"><h2>Berekening overwerk</h2><div class="row"><span>Werkdag · 50%</span><b class="good" data-out="rate50">€ 5,24 / u</b></div><div class="row"><span>Weekend of cao-feestdag · 100%</span><b class="good" data-out="rate100">€ 10,47 / u</b></div><div class="row"><span>Opgebouwde tijd voor tijd</span><b class="blue" data-out="tvt">0 u</b></div><div class="row"><span>Netto geregistreerde toeslagen<small class="small">Geschat; niet automatisch uitbetaald</small></span><b class="good" data-out="otNet">€ 0,00</b></div><p class="note">De cao geeft 1 uur extra compensatie per overgewerkt uur. Het tarief wordt herkend op basis van de datum.</p></div>
+ </div>
+ <div class="panel block"><h2>Geregistreerde overuren</h2><div id="workList" class="list"></div></div>
+ <div class="panel block"><h2>Storingsdiensten 2027</h2><div class="row"><span>Januari t/m juni per volle dienst</span><b class="good" data-out="earlyNet">€ 237,99</b></div><div class="row"><span>Vanaf 1 juli per volle dienst</span><b class="good" data-out="lateNet">€ 247,65</b></div><p class="note">Vrijdag 16:30 vóór de gekozen ISO-week tot vrijdag 08:00 in die week. Berekend voor de categorie WSD met werkzaamheden op locatie; vaste beschikbaarheidsvergoeding, exclusief extra gewerkte uren.</p><div id="dutyList" class="list" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><span>Netto jaarprognose<small class="small">Geschatte belasting: <span data-out="wsdTax">€ 0,00</span></small></span><b class="good" data-out="wsdNet">€ 0,00</b></div><div class="actions"><button type="button" class="btn" id="editWeeks">Dienstweken aanpassen</button></div><p class="note">Week 26 is indicatief verdeeld over de oude en nieuwe regeling. Bij de oude regeling is voor Nieuwjaarsdag 4 uur tijd aangenomen, ook bij gedeeltelijke dienst; controleer dit bij Enexis. De werkelijke inhouding op regulier WSD-loon kan afwijken.</p></div>
+ <details class="panel"><summary>Cao-feestdagen 2027</summary><div id="holidayList"></div><p class="note">Goede Vrijdag (26 maart) is in de algemene Nederlandse lijst een feestdag, maar niet in de definitie van de cao NWb; daardoor wordt op deze vrijdag 50% overwerktoeslag toegepast. Bevrijdingsdag is vanaf 2027 elk jaar een cao-feestdag.</p></details>
+</section>
+<section id="page-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
+ <div class="head"><div><h1>Salaris &amp; sparen</h1><p class="sub">Upload je maandstrook, controleer de gegevens en registreer wat je spaart.</p></div></div>
+ <div class="hero"><p class="hero-label">Netto overwerk op bevestigde loonstroken</p><div class="hero-value" data-out="earned">€ 0,00</div><p class="hero-sub">Netto toeslagen geschat uit de bronbedragen; vaste WSD blijft apart</p><div class="hero-foot"><div>Echt naar sparen overgemaakt<b data-out="saved">€ 0,00</b></div><div>Nog te reserveren<b data-out="left">€ 0,00</b></div></div></div><div class="notice warn block" id="incompletePay" hidden>Een of meer loonstroken missen bronwaarden voor overwerk. Je spaarprognose kan daardoor te laag zijn; vul de ontbrekende waarden aan bij de maandstrook.</div>
+ <div class="panel block"><h2>Salarisstrook inlezen</h2><div class="upload-zone"><b>PDF of duidelijke foto van je salarisstrook</b><p class="muted">Bestand wordt in je browser gelezen, niet naar GitHub verstuurd.</p><input type="file" id="payFile" accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,application/pdf,image/png,image/jpeg,image/webp,image/bmp,image/tiff" aria-label="Kies salarisstrook"></div><progress id="scanProgress" class="progress" max="100" hidden></progress><p id="scanStatus" class="status" role="status" style="margin-top:10px"></p><div class="actions"><button type="button" class="btn btn-light" id="manualPay">Handmatig invoeren</button><button type="button" class="btn btn-light" id="pasteToggle">Tekst plakken</button></div>
+ <div id="pasteArea" hidden style="margin-top:12px"><label>Gekopieerde tekst van de loonstrook<textarea id="pasteText" placeholder="Plak hier de tekst uit je PDF. Deze tekst wordt niet opgeslagen."></textarea></label><div class="actions"><button type="button" class="btn" id="parsePaste">Tekst verwerken</button></div></div>
+ <p class="note">De eerste scan kan langer duren, omdat de leesbibliotheken via internet worden geladen. Een moderne browser is nodig. Controleer alle voorgestelde cijfers vóór je opslaat; als herkenning niet lukt, gebruik je de handmatige invoer.</p>
+ </div>
+ <div id="reviewBox" class="panel block" hidden><h2 id="reviewTitle">Controleer de uitgelezen gegevens</h2><div id="reviewStatus" class="notice warn block">Controleer de cijfers tegen je originele salarisstrook. Vul 0 in wanneer er werkelijk geen toeslag staat; laat onbekende waarden leeg.</div><form id="payForm">
+  <div class="fields">
+    <label>Uitbetalingsmaand<input type="month" id="rMonth" min="2027-01" max="2028-12" required></label>
+    <label>Werkelijk netto uitbetalingsbedrag (€)<input type="number" id="rPayment" min="0" max="100000" step="0.01" required></label>
+    <label>Totale loonheffing (€)<input type="number" id="rTax" min="0" max="100000" step="0.01" required></label>
+    <label>Nettoloon op strook (€)<input type="number" id="rNetWage" min="0" max="100000" step="0.01"></label>
+  </div>
+  <details open style="margin-top:16px"><summary>Bronregels voor overwerk en WSD</summary><p class="note" style="margin:0 0 10px">Alleen hier worden bruto bronbedragen gevraagd om je netto toeslagen en salariscontrole te berekenen. In het overzicht zie je alleen netto bedragen.</p><div class="fields">
+    <label>Overuren 50% (uren)<input type="number" id="rH50" min="0" max="1000" step="0.01"></label>
+    <label>Bruto toeslag 50% (€)<input type="number" id="rG50" min="0" max="100000" step="0.01"></label>
+    <label>Overuren 100% (uren)<input type="number" id="rH100" min="0" max="1000" step="0.01"></label>
+    <label>Bruto toeslag 100% (€)<input type="number" id="rG100" min="0" max="100000" step="0.01"></label>
+    <label>Bruto WSD op strook (€)<input type="number" id="rWsd" min="0" max="100000" step="0.01"></label>
+    <label>Bijzonder tarief loonheffing (%)<input type="number" id="rRate" min="0" max="99.99" step="0.01"></label>
+    <label>Uurloon overwerk op strook (€)<input type="number" id="rHourly" min="0.01" max="1000" step="0.01"></label>
+    <label>Netto uitbetaling tijd voor tijd (€)<input type="number" id="rTvtCash" min="0" max="100000" step="0.01"></label>
+    <label>Uitbetaalde tijd-voor-tijduren<input type="number" id="rTvtHours" min="0" max="5000" step="0.01"></label>
+  </div><p class="note">Vul netto uitbetaling tijd voor tijd uitsluitend in als apart bedrag dat niet al onder de overwerktoeslagen valt. Als je dit niet weet, laat je het leeg.</p></details>
+  <label class="check" style="margin-top:10px"><input type="checkbox" id="rUpdateRates" checked>Gebruik het bijzondere tarief en netto uurtoeslag van deze strook voor nieuwe schattingen</label>
+  <div class="actions end"><button type="button" class="btn btn-light" id="cancelReview">Annuleren</button><button type="submit" class="btn btn-primary">Bevestigen &amp; opslaan</button></div><p id="reviewError" class="status" role="alert"></p>
+ </form></div>
+ <div class="panel block"><h2>Maandstroken &amp; salariscontrole</h2><div id="payList" class="list"></div><p class="note">Vergelijking met geregistreerde overuren uit de vorige kalendermaand. Voor WSD wordt de volledige dienst toegerekend aan de maand waarin deze eindigt. Goedkeuring, deelvergoedingen, correcties en de loonperiode kunnen anders uitpakken; de controle is een signalering, geen bewijs van een fout.</p></div>
+ <div class="panel"><h2>Spaarvoortgang</h2><div class="row"><span>Bevestigde netto overwerkverdiensten (indicatie)</span><b class="good" data-out="earned">€ 0,00</b></div><div class="row"><span>Werkelijk overgemaakt naar sparen</span><b class="good" data-out="saved">€ 0,00</b></div><div class="row"><span>Geschat nog te sparen</span><b data-out="left">€ 0,00</b></div><div class="bar" role="img" aria-label="Spaarvoortgang"><span id="saveBar" style="background:#1da978;width:0%"></span></div><p class="muted"><span data-out="savedPct">0%</span> van het geschatte te sparen bedrag overgemaakt</p><p class="note">De app verplaatst geen geld. Registreer per bevestigde maandstrook het bedrag dat je echt naar je spaarrekening hebt overgemaakt.</p></div>
+</section>
+</main>
+<footer>UrenSlim · persoonlijke administratie op dit apparaat · Cao Enexis/NWb 2027. <details style="margin-top:7px"><summary>Bronnen en aannames</summary><p>Officiële cao-bronnen: <a href="https://www.wenb.nl/nieuws/definitief-akkoord-over-cao-nwb-energienetwerkbedrijven" target="_blank" rel="noopener noreferrer">WENB akkoord 2027–2028</a>, <a href="https://www.fnv.nl/cao-sector/overheid/publiek-belang/energie-netwerkbedrijven/cao-enexis" target="_blank" rel="noopener noreferrer">cao Enexis (FNV)</a> en <a href="https://www.rijksoverheid.nl/themas/werk/werkloos-worden/vraag-en-antwoord/arbeidsovereenkomst-en-cao/officiele-feestdagen" target="_blank" rel="noopener noreferrer">officiële feestdagen</a>. De app gebruikt netto schattingen met een aanpasbaar inhoudingspercentage, niet de officiële volledige loonbelastingtabellen.</p></details></footer>
+<input type="file" id="importInput" accept=".json,application/json" hidden>
+<dialog id="settingsDialog">
+ <div class="dialog-head"><h2>Profiel &amp; back-up</h2><button type="button" class="close" id="closeSettings" aria-label="Sluiten">×</button></div>
+ <form id="settingsForm"><div class="fields">
+  <label class="wide">Dienstweken 2027 (gescheiden door komma, spatie of puntkomma)<input type="text" id="sWeeks" placeholder="Bijv. 1, 6, 11" autocomplete="off"></label>
+  <label>Netto 100% overwerk per uur (€)<input type="number" id="sNetHour" min="0.01" max="1000" step="0.0001" required></label>
+  <label>Geschatte loonheffing op extra loon (%)<input type="number" id="sRate" min="0" max="99.99" step="0.01" required></label>
+ </div><p class="note">De vaste WSD-regeling is vooraf ingevuld voor werk op locatie. Netto schattingen veranderen als je het inhoudingspercentage aanpast. Je netto overwerktoeslag kan na een nieuwe salarisstrook worden bijgewerkt.</p><p id="settingsError" class="status" role="alert"></p><div class="actions end"><button type="submit" class="btn btn-primary">Instellingen opslaan</button></div></form>
+ <div class="divider"></div><h2>Gegevens bewaren</h2><p class="muted">Alleen de bevestigde, noodzakelijke bedragen, je dienstweken en registraties worden in deze browser bewaard. Geen account, geen synchronisatie en geen opslag van het originele document. Bewaar geregeld een back-up en gebruik dezelfde browser.</p><div class="actions"><button type="button" class="btn" data-import>Profiel / back-up importeren</button><button type="button" class="btn" id="exportBtn">Back-up downloaden</button></div><div class="divider"></div><button type="button" class="btn btn-danger" id="resetBtn">Alle lokale gegevens wissen</button><p class="note">Gebruik geen gedeelde browser. Een back-up bevat persoonlijke financiële gegevens: upload deze nooit naar GitHub.</p>
+</dialog>
+<script>
+'use strict';
+/* UrenSlim rekenen en gegevens. Het bestand bevat geen privéloonstrook of dienstrooster. */
+const YEAR=2027, DAY=86400000;
+const HOLIDAYS=Object.freeze({
+ '2027-01-01':'Nieuwjaarsdag','2027-03-28':'1e paasdag','2027-03-29':'2e paasdag',
+ '2027-04-27':'Koningsdag','2027-05-05':'Bevrijdingsdag','2027-05-06':'Hemelvaartsdag',
+ '2027-05-16':'1e pinksterdag','2027-05-17':'2e pinksterdag','2027-12-25':'1e kerstdag','2027-12-26':'2e kerstdag'
+});
+const WSD_OLD=464.25*1.035,WSD_NEW=500, CHANGE=Date.UTC(2027,6,1);
+const defaultData=()=>({version:1,profile:{weeks:[],netHour100:10.473143,rate:50.47,configured:false,opening:null,used:0},entries:[],slips:[]});
+const num=(v,min=0,max=100000)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max?v:null;
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const sum=(list,fn)=>list.reduce((a,b)=>a+fn(b),0);
+const asDate=s=>{if(typeof s!=='string'||!/^2027-\d{2}-\d{2}$/.test(s))return null;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:null};
+const asMonth=m=>typeof m==='string'&&/^202[78]-(0[1-9]|1[0-2])$/.test(m);
+const dayISO=t=>new Date(t).toISOString().slice(0,10);
+const money=n=>n===null||!Number.isFinite(n)?'—':new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n);
+const hours=n=>n===null||!Number.isFinite(n)?'—':new Intl.NumberFormat('nl-NL',{maximumFractionDigits:2}).format(n)+' u';
+const dateFmt=new Intl.DateTimeFormat('nl-NL',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const shortFmt=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',timeZone:'UTC'});
+const monthFmt=new Intl.DateTimeFormat('nl-NL',{month:'long',year:'numeric',timeZone:'UTC'});
+const monthLabel=m=>asMonth(m)?monthFmt.format(Date.parse(m+'-01T00:00:00Z')):'—';
+const previousMonth=m=>{const [y,mo]=m.split('-').map(Number);return dayISO(Date.UTC(y,mo-2,1)).slice(0,7)};
+const nextMonth=m=>{const [y,mo]=m.split('-').map(Number);return dayISO(Date.UTC(y,mo,1)).slice(0,7)};
+const isoMonday=Date.UTC(2027,0,4);
+const weekdayWeight=t=>{let d=new Date(t).getUTCDay();return d===0?.3:d===6?.2:.1};
+function dutyForWeek(week){
+ const endDay=isoMonday+(week-1)*7*DAY+4*DAY,startDay=endDay-7*DAY;
+ const start=startDay+16.5*DAY/24,end=endDay+8*DAY/24;
+ let oldWeight=0,newWeight=0,extra=0,holidayHours=0;const holidays=[];
+ for(let d=startDay;d<=endDay;d+=DAY){
+  const fraction=Math.max(0,Math.min(end,d+DAY)-Math.max(start,d))/DAY;
+  if(!fraction)continue;
+  const weight=weekdayWeight(d)*fraction,holiday=HOLIDAYS[dayISO(d)],weekday=new Date(d).getUTCDay();
+  if(d<CHANGE)oldWeight+=weight;else newWeight+=weight;
+  if(holiday){holidays.push(holiday);if(d<CHANGE){if(weekday!==0&&weekday!==6)holidayHours+=4;}else{holidayHours+=4*fraction;extra+=Math.max(0,.3-weekdayWeight(d))*fraction*WSD_NEW;}}
+ }
+ return {week,startDay,endDay,start,end,holidays,holidayHours,gross:(oldWeight*WSD_OLD+newWeight*WSD_NEW)/(oldWeight+newWeight)+extra,transition:oldWeight>0&&newWeight>0,month:dayISO(endDay).slice(0,7)};
+}
+function overtime(date,quantity,profile){
+ const t=asDate(date);if(t===null||num(quantity,.01,24)===null)return null;
+ const h=HOLIDAYS[date],d=new Date(t).getUTCDay(),factor=h||d===0||d===6?1:.5;
+ const netto=quantity*profile.netHour100*factor;
+ return {factor,net:round(netto),tax:round(netto*profile.rate/(100-profile.rate)),holiday:h||null,day:dateFmt.format(t)};
+}
+function entryEstimate(entry,profile){return overtime(entry.date,entry.hours,{netHour100:entry.netHour100??profile.netHour100,rate:entry.rate??profile.rate})}
+function slipAmounts(s,profile){
+ const rate=s.rate===null?profile.rate:s.rate;
+ const factor=1-rate/100;
+ const complete=s.g50!==null&&s.g100!==null;
+ const otKnown=round(((s.g50??0)+(s.g100??0))*factor);
+ const tvt=s.tvtCash??0;
+ return {net:round(otKnown+tvt),netOT:otKnown,complete,wsd:s.wsd===null?null:round(s.wsd*factor),tax:s.tax};
+}
+function salaryCheck(s,entries,duties,profile){
+ const month=previousMonth(s.month),relevant=entries.filter(e=>e.date.slice(0,7)===month);
+ const exp50=sum(relevant,e=>overtime(e.date,e.hours,profile).factor===.5?e.hours:0);
+ const exp100=sum(relevant,e=>overtime(e.date,e.hours,profile).factor===1?e.hours:0);
+ const expWsd=sum(duties.filter(d=>d.month===month),d=>d.gross);
+ const diff50=s.h50===null?null:round(s.h50-exp50),diff100=s.h100===null?null:round(s.h100-exp100);
+ const rate=s.rate??profile.rate;
+ return {month,exp50,exp100,diff50,diff100,expectedWsd:round(expWsd*(1-rate/100)),actualWsd:s.wsd===null?null:round(s.wsd*(1-rate/100)),wsdDiff:s.wsd===null?null:round((s.wsd-expWsd)*(1-rate/100)),hasWorkMonth:month.startsWith('2027-')};
+}
+function sanitizeData(obj){
+ if(!obj||typeof obj!=='object'||obj.version!==1||!obj.profile||!Array.isArray(obj.entries)||!Array.isArray(obj.slips))throw Error('Geen geldig UrenSlim-profiel of back-up.');
+ const p=obj.profile;
+ if(!Array.isArray(p.weeks)||p.weeks.some(w=>!Number.isInteger(w)||w<1||w>52))throw Error('Dienstweken moeten tussen 1 en 52 liggen.');
+ if(num(p.netHour100,.01,1000)===null||num(p.rate,0,99.99)===null)throw Error('Ongeldige overwerk- of belastinginstellingen.');
+ if(obj.entries.length>10000||obj.slips.length>24)throw Error('Te veel gegevens in dit bestand.');
+ const parsed=defaultData();
+ parsed.profile={weeks:[...new Set(p.weeks)].sort((a,b)=>a-b),netHour100:p.netHour100,rate:p.rate,configured:!!p.configured,opening:num(p.opening,0,5000),used:num(p.used,0,5000)??0};
+ const ids=new Set(),counts=new Map();
+ for(const entry of obj.entries){
+  if(typeof entry.id!=='string'||!/^[a-zA-Z0-9_-]{1,70}$/.test(entry.id)||ids.has(entry.id)||asDate(entry.date)===null||num(entry.hours,.01,24)===null)throw Error('Ongeldige urenregistratie.');
+  ids.add(entry.id);const count=(counts.get(entry.date)||0)+entry.hours;if(count>24.00001)throw Error('Meer dan 24 uur op één datum.');counts.set(entry.date,count);
+  parsed.entries.push({id:entry.id,date:entry.date,hours:entry.hours,netHour100:num(entry.netHour100,.01,1000)??p.netHour100,rate:num(entry.rate,0,99.99)??p.rate});
+ }
+ const months=new Set();
+ for(const s of obj.slips){
+  if(!asMonth(s.month)||months.has(s.month)||num(s.payment)===null||num(s.tax)===null)throw Error('Ongeldige of dubbele salarisstrook.');
+  months.add(s.month);let x={month:s.month,payment:s.payment,tax:s.tax};
+  for(const k of ['netWage','h50','g50','h100','g100','wsd','rate','hourly','tvtCash','tvtHours'])x[k]=num(s[k],0,k==='rate'?99.99:100000);
+  x.saved=num(s.saved)??0;parsed.slips.push(x);
+ }
+ return parsed;
+}
+function readDutchNumbers(text){
+ // Decimalen met de Nederlandse komma en eventuele duizendpunten.
+ const m=String(text).replace(/−/g,'-').match(/-?\s*(?:\d{1,3}(?:[. \u00a0]\d{3})+|\d+),\d{2}(?!\d)/g)||[];
+ return m.map(x=>Number(x.replace(/\s/g,'').replace(/\./g,'').replace(',','.'))).filter(Number.isFinite);
+}
+function parsePayslip(text){
+ const lines=String(text).replace(/\r/g,'').split('\n').map(l=>l.trim().replace(/\s+/g,' ')).filter(Boolean);
+ const nonneg=x=>x===undefined?null:Math.abs(x);
+ const amountsOn=(line,pattern,first=false)=>{if(!line)return null;const m=pattern.exec(line);if(!m)return null;const ns=readDutchNumbers(line.slice(m.index+m[0].length));return nonneg(first?ns[0]:ns.at(-1));};
+ const lastLine=re=>[...lines].reverse().find(l=>re.test(l));
+ const firstLine=re=>lines.find(l=>re.test(l));
+ const paymentRe=/\buitbetalingsbedrag\b/i, netRe=/^nettoloon\b/i;
+ const taxRe=/^loonheffing\b/i;
+ let taxLines=lines.filter(l=>taxRe.test(l)&&!/cumulatief|korting|basis|jaarloon/i.test(l));
+ let taxLine=[...taxLines].reverse().find(l=>/-\s*\d/.test(l))||taxLines.at(-1);
+ const hourlyRe=/\buurloon\s+overwerk\b/i,rateRe=/\bperc\.?\s*bijzondere\s*beloning\b/i;
+ const wsdRe=/\bwacht\s*[-–]?\s*(?:en\s*)?storingsdienst\b/i;
+ function ot(p){
+  const re=new RegExp('(?:toeslag\\s+)?overwerk\\s*'+p+'\\s*%','i'),line=lastLine(re);
+  if(!line)return {h:null,g:null};
+  const match=re.exec(line),fragment=line.slice(match.index+match[0].length),hm=fragment.match(/(\d+(?:[,.]\d{1,2})?)\s*(?:uren?|u\b)/i);
+  const hh=hm?Number(hm[1].replace(',','.')):null;
+  const after=hm?fragment.slice(hm.index+hm[0].length):fragment,vals=readDutchNumbers(after);
+  return {h:num(hh,0,1000),g:nonneg(vals.at(-1))};
+ }
+ const a=ot(50),b=ot(100);
+ let month='';
+ for(const line of lines){const match=line.match(/(?:salaris|loon|betalings)\s*periode\s*[: ]+\s*(0?[1-9]|1[0-2])\s*[-/ ]\s*(202[78])\b/i);if(match){month=match[2]+'-'+match[1].padStart(2,'0');break}}
+ return {month,payment:amountsOn(lastLine(paymentRe),paymentRe),tax:amountsOn(taxLine,taxRe),netWage:amountsOn(lastLine(netRe),netRe),h50:a.h,g50:a.g,h100:b.h,g100:b.g,wsd:amountsOn(lastLine(wsdRe),wsdRe),rate:amountsOn(firstLine(rateRe),rateRe,true),hourly:amountsOn(firstLine(hourlyRe),hourlyRe,true),tvtCash:null,tvtHours:null,saved:0};
+}
+/* UI en lokale opslag */
+const $=id=>document.getElementById(id);
+const query=s=>[...document.querySelectorAll(s)];
+const STORAGE_KEY='urenslim-2027-v1:'+location.pathname.replace(/(?:index\.html)?$/,'');
+let data=defaultData(),editingWork=null,editingMonth=null,scanBusy=false;
+try{const stored=localStorage.getItem(STORAGE_KEY);if(stored)data=sanitizeData(JSON.parse(stored));}catch(e){$('storageWarning').hidden=false;}
+function store(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));$('storageWarning').hidden=true;}catch(e){$('storageWarning').hidden=false;}}
+function value(k,v){query('[data-out="'+k+'"]').forEach(el=>el.textContent=v)}
+function toast(text,kind=''){const e=$('appMessage');e.textContent=text;e.className='notice block'+(kind?' '+kind:'');e.hidden=false;}
+function clearToast(){$('appMessage').hidden=true}
+function go(page,scroll=true){query('nav button').forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));$('page-'+t.dataset.page).hidden=!active});if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
+query('nav button').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.page)));
+query('[data-go]').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.go)));
+function safeElement(tag,cls='',text=''){const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el}
+function makeRow(label,amount,klass='',small=''){
+ const e=safeElement('div','row'),l=safeElement('span','',label);
+ if(small)l.appendChild(safeElement('small','small',small));e.append(l,safeElement('b',klass,amount));return e;
+}
+function empty(el,text){el.replaceChildren(safeElement('p','empty',text))}
+function getDuties(){return data.profile.weeks.map(dutyForWeek)}
+function dutyDate(d){return shortFmt.format(d.startDay)+' – '+shortFmt.format(d.endDay)}
+function dutyTags(d){if(d.holidays.length)return d.holidays.join(' · ')+' · +'+hours(d.holidayHours)+(d.week===1?'*':'');return d.transition?'Cao-wijziging op 1 juli':''}
+function renderDuties(){
+ const duties=getDuties(),netFactor=1-data.profile.rate/100,list=$('dutyList');
+ list.replaceChildren();
+ if(!duties.length){empty(list,'Importeer je profiel of voeg dienstweken toe.');return;}
+ for(const d of duties){
+  const row=safeElement('div','duty'),week=safeElement('div','weekbox','WEEK');week.appendChild(safeElement('b','',String(d.week)));
+  const info=safeElement('div','duty-info'),name=safeElement('b','',dutyDate(d));info.append(name,safeElement('span','small','Vr 16:30 – vr 08:00'));
+  const tag=dutyTags(d);if(tag)info.appendChild(safeElement('span','badge',tag));
+  const amt=safeElement('div','duty-amount',money(round(d.gross*netFactor)));amt.appendChild(safeElement('span','small','netto geschat'));row.append(week,info,amt);list.appendChild(row);
+ }
+}
+function renderNext(){
+ const d=getDuties().find(x=>x.end>=Date.now()),box=$('nextDuty');box.replaceChildren();
+ if(!d){empty(box,data.profile.weeks.length?'Geen komende diensten meer in je 2027-rooster.':'Nog geen diensten ingepland.');return;}
+ let line=safeElement('div','duty'),week=safeElement('div','weekbox','WEEK');week.appendChild(safeElement('b','',String(d.week)));
+ let body=safeElement('div','duty-info'),label=safeElement('b','',dutyDate(d));body.append(label,safeElement('span','small','Vr 16:30 – vr 08:00'));if(dutyTags(d))body.appendChild(safeElement('span','badge',dutyTags(d)));
+ let amt=safeElement('div','duty-amount',money(round(d.gross*(1-data.profile.rate/100))));amt.appendChild(safeElement('span','small','netto geschat'));line.append(week,body,amt);box.appendChild(line);
+ box.appendChild(makeRow('Feestdagcompensatie',hours(d.holidayHours),'blue'));
+}
+function renderLastPay(){
+ const box=$('lastPay'),s=[...data.slips].sort((a,b)=>b.month.localeCompare(a.month))[0];box.replaceChildren();
+ if(!s){empty(box,'Nog geen salarisstrook opgeslagen vanaf 2027.');return;}
+ box.appendChild(safeElement('p','muted',monthLabel(s.month)));
+ box.append(makeRow('Netto op je rekening',money(s.payment),'good'),makeRow('Ingehouden loonheffing',money(s.tax),'tax'));
+ const a=slipAmounts(s,data.profile);box.appendChild(makeRow('Netto overwerk (indicatie)',money(a.netOT),'good',a.complete?'':'Onvolledige brongegevens'));
+}
+function renderWork(){
+ const box=$('workList');box.replaceChildren();
+ if(!data.entries.length){empty(box,'Nog geen overuren geregistreerd.');return;}
+ for(const e of [...data.entries].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id))){
+  const x=entryEstimate(e,data.profile),payMonth=nextMonth(e.date.slice(0,7)),slip=data.slips.find(s=>s.month===payMonth);
+  const row=safeElement('div','item'),left=safeElement('div','item-main');
+  left.append(safeElement('div','item-title',x.day),safeElement('span','small',hours(e.hours)+' · '+Math.round(x.factor*100)+'%'+(x.holiday?' · '+x.holiday:'')),safeElement('span','small','Verwachte strook: '+monthLabel(payMonth)));
+  if(slip)left.appendChild(safeElement('span','badge','Strook aanwezig · controleer totaal'));
+  const right=safeElement('div','item-amt good',money(x.net)),actions=safeElement('div','item-actions');
+  const edit=safeElement('button','text-btn','Wijzig'),remove=safeElement('button','text-btn','Verwijder');edit.type='button';remove.type='button';
+  edit.addEventListener('click',()=>{editingWork=e.id;$('workDate').value=e.date;$('workHours').value=e.hours;$('saveWork').textContent='Wijziging opslaan';$('cancelEdit').hidden=false;updateWorkPreview();$('workForm').scrollIntoView({behavior:'smooth',block:'center'})});
+  remove.addEventListener('click',()=>{if(confirm('Deze uren verwijderen?')){data.entries=data.entries.filter(a=>a.id!==e.id);if(editingWork===e.id)resetWorkForm();persistRender()}});
+  actions.append(edit,remove);right.appendChild(actions);row.append(left,right);box.appendChild(row);
+ }
+}
+function diffText(d,kind){return d===null?'Onbekend':Math.abs(d)<.011?'Komt overeen':(d>0?'+':'−')+(kind==='money'?money(Math.abs(d)):hours(Math.abs(d)))}
+function renderPays(){
+ const list=$('payList');list.replaceChildren();
+ if(!data.slips.length){empty(list,'Nog geen salarisstroken bewaard.');return;}
+ const duties=getDuties();
+ for(const s of [...data.slips].sort((a,b)=>b.month.localeCompare(a.month))){
+  const a=slipAmounts(s,data.profile),c=salaryCheck(s,data.entries,duties,data.profile);
+  const section=safeElement('details','panel block'),summary=safeElement('summary','',monthLabel(s.month)+' · '+money(s.payment));section.appendChild(summary);
+  section.append(makeRow('Netto uitbetaling',money(s.payment),'good'),makeRow('Loonheffing',money(s.tax),'tax'),makeRow('Overwerk netto (schatting)',money(a.netOT),'good',a.complete?'':'Bronwaarden onvolledig'),makeRow('Uitbetaalde tijd voor tijd netto',money(s.tvtCash??0),'good'),makeRow('Storingsdienst netto (schatting)',money(a.wsd),'good'));
+  const heading=safeElement('h2','','Salariscontrole');heading.style.marginTop='16px';section.appendChild(heading);
+  if(!c.hasWorkMonth)section.appendChild(safeElement('p','notice','De voorafgaande werkmaand ligt vóór 2027. Deze app controleert alleen werkzaamheden vanaf januari 2027.'));
+  else{
+   section.append(makeRow('Overuren 50%: geregistreerd / strook',hours(c.exp50)+' / '+hours(s.h50),c.diff50!==null&&Math.abs(c.diff50)<.011?'good':'',diffText(c.diff50,'hours')),makeRow('Overuren 100%: geregistreerd / strook',hours(c.exp100)+' / '+hours(s.h100),c.diff100!==null&&Math.abs(c.diff100)<.011?'good':'',diffText(c.diff100,'hours')),makeRow('WSD: verwacht / strook (netto)',money(c.expectedWsd)+' / '+money(c.actualWsd),c.wsdDiff!==null&&Math.abs(c.wsdDiff)<.5?'good':'',diffText(c.wsdDiff,'money')));
+   if(c.diff50===null||c.diff100===null||c.wsdDiff===null||Math.abs(c.diff50??999)>.011||Math.abs(c.diff100??999)>.011||Math.abs(c.wsdDiff??999)>.5)section.appendChild(safeElement('p','notice warn','Controle nodig. Kijk naar de werkelijke goedkeurings- en betaalperiode. Een verschil hoeft geen loonfout te zijn.'));
+   else section.appendChild(safeElement('p','notice','De ingevoerde uren en geschatte WSD komen overeen met de geregistreerde waarden.'));
+  }
+  const lbl=safeElement('label','','Werkelijk naar sparen overgemaakt (€)'),input=safeElement('input');input.type='number';input.min='0';input.max='100000';input.step='.01';input.value=String(s.saved);lbl.appendChild(input);lbl.style.marginTop='13px';section.appendChild(lbl);
+  input.addEventListener('change',()=>{const v=num(Number(input.value),0,100000);if(v===null){input.value=s.saved;return;}s.saved=v;store();renderTotals();toast('Spaarbedrag bijgewerkt.')});
+  const actions=safeElement('div','actions');let mark=safeElement('button','btn','Alles geschat overwerk als gespaard'),edit=safeElement('button','btn btn-light','Wijzig strook'),remove=safeElement('button','text-btn','Verwijder');mark.type=edit.type=remove.type='button';
+  mark.addEventListener('click',()=>{if(confirm('Heb je '+money(a.net)+' echt naar je spaarrekening overgemaakt?')){s.saved=a.net;persistRender();toast('Spaarbedrag geregistreerd.')}});
+  edit.addEventListener('click',()=>showReview(s,s.month,'Wijzig de bevestigde bedragen.'));remove.addEventListener('click',()=>{if(confirm('Deze salarisstrook en bijbehorend spaarbedrag verwijderen?')){data.slips=data.slips.filter(x=>x.month!==s.month);persistRender()}});
+  actions.append(mark,edit,remove);section.appendChild(actions);list.appendChild(section);
+ }
+}
+function renderTotals(){
+ const p=data.profile,netFactor=1-p.rate/100,duties=getDuties();
+ const g=sum(duties,d=>d.gross),ot=sum(data.entries,e=>entryEstimate(e,p).net),tax=sum(data.entries,e=>entryEstimate(e,p).tax),tvt=sum(data.entries,e=>e.hours),planned=sum(duties,d=>d.holidayHours);
+ const earned=sum(data.slips,s=>slipAmounts(s,p).net),saved=sum(data.slips,s=>s.saved),actualTax=sum(data.slips,s=>s.tax),paidHours=sum(data.slips,s=>s.tvtHours??0);
+ const knownMonths=new Set(data.slips.map(s=>s.month));
+ const pending=sum(data.entries.filter(e=>!knownMonths.has(nextMonth(e.date.slice(0,7)))),e=>entryEstimate(e,p).net);
+ value('saved',money(round(saved)));value('earned',money(round(earned)));value('left',money(round(Math.max(0,earned-saved))));value('pending',money(round(pending)));
+ value('wsdNet',money(round(g*netFactor)));value('wsdTax',money(round(g*p.rate/100)));value('dutyCount',duties.length+' diensten gepland');
+ value('tvt',hours(tvt));value('holidayHours',hours(planned));value('plannedTVT',hours(tvt+planned));value('otNet',money(round(ot)));value('otTax',money(round(tax)));value('taxActual',money(round(actualTax)));
+ value('earlyNet',money(round(WSD_OLD*netFactor)));value('lateNet',money(round(WSD_NEW*netFactor)));value('rate50',money(p.netHour100*.5)+' / u');value('rate100',money(p.netHour100)+' / u');
+ const percent=earned?Math.max(0,Math.min(100,saved/earned*100)):0;value('savedPct',Math.round(percent)+'%');$('saveBar').style.width=percent+'%';$('incompletePay').hidden=!data.slips.some(s=>!slipAmounts(s,p).complete);
+ let closing=p.opening===null?null:Math.max(0,p.opening+tvt+planned-p.used-paidHours);
+ value('closing',hours(closing));value('carry',closing===null?'100 u max.':hours(Math.min(100,closing)));value('payout',money(closing===null?null:Math.max(0,closing-100)*p.netHour100));
+ $('setupNotice').hidden=p.configured; 
+}
+function renderAll(){renderTotals();renderWork();renderDuties();renderNext();renderLastPay();renderPays();$('opening').value=data.profile.opening??'';$('used').value=data.profile.used;updateWorkPreview()}
+function persistRender(){store();renderAll()}
+function updateWorkPreview(){
+ const date=$('workDate').value,amount=Number($('workHours').value),x=overtime(date,amount,data.profile),t=asDate(date);
+ $('workDay').textContent=t===null?'Kies een datum':(HOLIDAYS[date]||dateFmt.format(t))+' · '+((HOLIDAYS[date]||[0,6].includes(new Date(t).getUTCDay()))?'100%':'50%');
+ $('workNet').textContent=x?money(x.net):'—';$('workTax').textContent=x?money(x.tax):'—';$('workTVT').textContent=x?'+'+hours(amount):'—';$('saveWork').disabled=!x;
+}
+function resetWorkForm(){editingWork=null;$('workHours').value='';$('saveWork').textContent='Uren opslaan';$('cancelEdit').hidden=true;$('workStatus').textContent='';updateWorkPreview()}
+$('workDate').value='2027-01-01';
+const today=new Date(),dateNow=String(today.getFullYear())+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');if(asDate(dateNow)!==null)$('workDate').value=dateNow;
+for(const k of ['workDate','workHours'])$(k).addEventListener('input',updateWorkPreview);
+$('cancelEdit').addEventListener('click',resetWorkForm);
+$('workForm').addEventListener('submit',ev=>{ev.preventDefault();const date=$('workDate').value,quantity=Number($('workHours').value);if(!overtime(date,quantity,data.profile))return;
+ const daily=sum(data.entries.filter(e=>e.date===date&&e.id!==editingWork),e=>e.hours);if(daily+quantity>24.00001){$('workStatus').textContent='Meer dan 24 uur op dezelfde datum is niet mogelijk.';return;}
+ const id=editingWork||('u-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)));
+ if(editingWork)data.entries=data.entries.filter(e=>e.id!==editingWork);data.entries.push({id,date,hours:quantity,netHour100:data.profile.netHour100,rate:data.profile.rate});resetWorkForm();persistRender();toast('Overuren opgeslagen. De geschatte uitbetaling is bijgewerkt.');
+});
+$('opening').addEventListener('change',()=>{data.profile.opening=$('opening').value===''?null:num(Number($('opening').value),0,5000);store();renderTotals()});
+$('used').addEventListener('change',()=>{data.profile.used=num(Number($('used').value),0,5000)??0;store();renderTotals()});
+function renderHolidays(){const box=$('holidayList');box.replaceChildren();Object.entries(HOLIDAYS).forEach(([date,name])=>box.appendChild(makeRow(name,shortFmt.format(Date.parse(date+'T00:00:00Z')))))}
+const reviewFields={payment:'rPayment',tax:'rTax',netWage:'rNetWage',h50:'rH50',g50:'rG50',h100:'rH100',g100:'rG100',wsd:'rWsd',rate:'rRate',hourly:'rHourly',tvtCash:'rTvtCash',tvtHours:'rTvtHours'};
+function showReview(parsed={},month=null,message='Vul de gegevens aan en controleer ze op je originele salarisstrook.'){
+ editingMonth=month;go('pay',false);$('reviewBox').hidden=false;$('reviewTitle').textContent=month?'Salarisstrook wijzigen':'Controleer de salarisstrook';
+ $('rMonth').value=parsed.month||'';for(const [k,id] of Object.entries(reviewFields))$(id).value=parsed[k]??'';
+ if(parsed.rate===null||parsed.rate===undefined)$('rRate').value=data.profile.rate;
+ $('rMonth').readOnly=!!month;$('reviewStatus').textContent=message+' Controleer ook de maandaanduiding. Bruto bedragen worden uitsluitend gebruikt voor de berekening.';$('reviewError').textContent='';
+ $('reviewBox').scrollIntoView({block:'start',behavior:'smooth'});
+}
+$('manualPay').addEventListener('click',()=>showReview());
+$('pasteToggle').addEventListener('click',()=>{$('pasteArea').hidden=!$('pasteArea').hidden});
+$('parsePaste').addEventListener('click',()=>{const text=$('pasteText').value;if(!text.trim())return;const p=parsePayslip(text);$('pasteText').value='';$('pasteArea').hidden=true;showReview(p,null,'Uit de geplakte tekst zijn mogelijke waarden herkend.')});
+$('cancelReview').addEventListener('click',()=>{$('reviewBox').hidden=true;$('payForm').reset();editingMonth=null});
+$('payForm').addEventListener('submit',ev=>{ev.preventDefault();const month=$('rMonth').value;if(!asMonth(month)){ $('reviewError').textContent='Kies een uitbetalingsmaand vanaf 2027.';return;}
+ let s={month,saved:0};for(const [k,id] of Object.entries(reviewFields)){const a=$(id);s[k]=a.value===''?null:num(Number(a.value),0,k==='rate'?99.99:100000)}
+ if(s.payment===null||s.tax===null){$('reviewError').textContent='Netto uitbetaling en totale loonheffing zijn verplicht.';return;}if(s.rate===null)s.rate=data.profile.rate;
+ const existing=data.slips.find(i=>i.month===month);
+ if(existing&&!editingMonth&&!confirm('Er bestaat al een strook voor '+monthLabel(month)+'. Vervangen?'))return;
+ s.saved=existing?.saved??0;data.slips=data.slips.filter(x=>x.month!==month);data.slips.push(s);
+ if($('rUpdateRates').checked&&s.rate!==null){
+   if(s.hourly!==null&&s.hourly>0)data.profile.netHour100=s.hourly*(1-s.rate/100);
+   else data.profile.netHour100=data.profile.netHour100/(1-data.profile.rate/100)*(1-s.rate/100);
+   data.profile.rate=s.rate;
+ }
+ data.profile.configured=true;$('reviewBox').hidden=true;$('payForm').reset();editingMonth=null;persistRender();toast('Salarisstrook bevestigd en opgeslagen.');
+});
+/* Lokaal OCR en PDF lezen: geen fetch/upload van salarisdocumenten. Alleen bibliotheken worden extern geladen. */
+let tesseractLoad=null;
+function scriptLoad(url){return new Promise((resolve,reject)=>{let script=document.createElement('script');script.src=url;script.async=true;script.onload=resolve;script.onerror=()=>reject(Error('Leesbibliotheek kon niet worden geladen.'));document.head.appendChild(script)})}
+function scanMessage(message,progress=null){$('scanStatus').textContent=message;let p=$('scanProgress');p.hidden=false;if(progress===null)p.removeAttribute('value');else p.value=progress}
+async function createOCR(){
+ if(!globalThis.Tesseract){if(!tesseractLoad)tesseractLoad=scriptLoad('https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js').catch(e=>{tesseractLoad=null;throw e});await tesseractLoad;}
+ if(!globalThis.Tesseract)throw Error('OCR-bibliotheek niet beschikbaar.');
+ return globalThis.Tesseract.createWorker(['nld','eng'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',logger:m=>{if(m.status==='recognizing text')scanMessage('Tekst herkennen… '+Math.round((m.progress||0)*100)+'%',Math.round((m.progress||0)*100));else scanMessage('OCR voorbereiden…')}});
+}
+function pdfRows(items){
+ // Groepeer de PDF-tekst per horizontale loonstrookregel; behoud kolomvolgorde.
+ const rows=[];
+ for(const item of items){if(typeof item.str!=='string'||!item.str.trim()||!item.transform)continue;const y=item.transform[5],x=item.transform[4];let row=rows.find(r=>Math.abs(r.y-y)<2.6);if(!row){row={y,parts:[]};rows.push(row)}row.parts.push({x,str:item.str})}
+ return rows.sort((a,b)=>b.y-a.y).map(r=>r.parts.sort((a,b)=>a.x-b.x).map(p=>p.str).join(' ')).join('\n');
+}
+async function readFile(file){
+ if(!file||file.size>25*1024*1024)throw Error('Kies een PDF of afbeelding van maximaal 25 MB.');
+ const isPDF=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+ if(!isPDF&&!/^image\//.test(file.type)&&!/\.(png|jpe?g|webp|bmp|tiff?)$/i.test(file.name))throw Error('Dit bestandstype wordt niet ondersteund.');
+ let worker=null,pdf=null;
+ try{
+  if(!isPDF){scanMessage('Foto lokaal voorbereiden…');worker=await createOCR();const result=await worker.recognize(file);return result.data.text||'';}
+  scanMessage('PDF lokaal openen…');
+  const lib=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');
+  lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+  const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true,disableFontFace:true});
+  pdf=await task.promise;if(pdf.numPages>5)throw Error('Kies een loonstrook met maximaal 5 pagina’s.');
+  let txt=[];
+  for(let i=1;i<=pdf.numPages;i++){
+   scanMessage('PDF-pagina '+i+' van '+pdf.numPages+' lezen…');const page=await pdf.getPage(i),content=await page.getTextContent();let pageText=pdfRows(content.items);
+   if(pageText.replace(/\s/g,'').length<100||!/loonheffing|nettoloon|uitbetalingsbedrag|overwerk/i.test(pageText)){
+    if(!worker)worker=await createOCR();
+    const base=page.getViewport({scale:1}),scale=Math.min(2.5,2300/Math.max(base.width,base.height)),vp=page.getViewport({scale});const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+    await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport:vp}).promise;
+    const result=await worker.recognize(canvas);pageText=result.data.text||pageText;canvas.width=1;canvas.height=1;
+   }
+   txt.push(pageText);page.cleanup();
+  }
+  return txt.join('\n');
+ }finally{if(worker)try{await worker.terminate()}catch(e){}if(pdf)try{await pdf.destroy()}catch(e){}}
+}
+$('payFile').addEventListener('change',async ev=>{
+ const file=ev.target.files?.[0];if(!file||scanBusy)return;scanBusy=true;$('payFile').disabled=true;
+ try{const txt=await readFile(file);if(!txt.trim())throw Error('Geen leesbare tekst gevonden.');const p=parsePayslip(txt);const count=Object.keys(reviewFields).filter(k=>p[k]!==null&&p[k]!==undefined).length;
+  $('scanStatus').textContent=count?'Tekst herkend. Controleer alle voorgestelde waarden.':'Tekst gevonden, maar geen betrouwbare loonregels herkend. Vul gegevens handmatig aan.';
+  showReview(p,null,count?'Salarisstrook gelezen. De getoonde bedragen zijn herkenningsvoorstellen, geen bevestigde cijfers.':'Geen betrouwbare loonregels herkend.'); 
+ }catch(err){$('scanStatus').textContent='Lezen mislukt. '+(err?.message||'Probeer een duidelijke foto of voer de gegevens handmatig in.');}
+ finally{scanBusy=false;$('payFile').disabled=false;$('payFile').value='';$('scanProgress').hidden=true;}
+});
+function openSettings(){const p=data.profile;$('sWeeks').value=p.weeks.join(', ');$('sRate').value=p.rate;$('sNetHour').value=Math.round(p.netHour100*10000)/10000;$('settingsError').textContent='';if(!$('settingsDialog').open)$('settingsDialog').showModal()}
+$('settingsBtn').addEventListener('click',openSettings);$('manualSetup').addEventListener('click',openSettings);$('editWeeks').addEventListener('click',openSettings);$('closeSettings').addEventListener('click',()=>$('settingsDialog').close());
+$('settingsForm').addEventListener('submit',ev=>{ev.preventDefault();const raw=$('sWeeks').value.trim(),tokens=raw?raw.split(/[\s,;]+/):[];
+ if(tokens.some(t=>!/^\d+$/.test(t)||Number(t)<1||Number(t)>52)){$('settingsError').textContent='Gebruik alleen weeknummers 1 t/m 52.';return;}
+ const rate=num(Number($('sRate').value),0,99.99),net=num(Number($('sNetHour').value),.01,1000);if(rate===null||net===null){$('settingsError').textContent='Controleer de bedragen.';return;}
+ data.profile.weeks=[...new Set(tokens.map(Number))].sort((a,b)=>a-b);data.profile.rate=rate;data.profile.netHour100=net;data.profile.configured=true;$('settingsDialog').close();persistRender();toast('Profiel opgeslagen.');
+});
+query('[data-import]').forEach(btn=>btn.addEventListener('click',()=>$('importInput').click()));
+$('importInput').addEventListener('change',async ev=>{
+ const f=ev.target.files?.[0];if(!f)return;
+ try{if(f.size>2*1024*1024)throw Error('Profielbestand is te groot.');const incoming=sanitizeData(JSON.parse(await f.text()));
+ if((data.entries.length||data.slips.length||data.profile.configured)&&!confirm('Dit importbestand vervangt je huidige lokale gegevens. Weet je zeker dat je wilt doorgaan?'))return;
+ data=incoming;if($('settingsDialog').open)$('settingsDialog').close();resetWorkForm();$('reviewBox').hidden=true;persistRender();go('home');toast('Profiel of back-up is lokaal ingeladen.');
+ }catch(err){toast('Import mislukt: '+(err?.message||'Ongeldig bestand.'),'error')}
+ finally{$('importInput').value=''}
+});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='urenslim-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Alle gegevens op dit apparaat wissen? Dit kan niet worden teruggedraaid zonder back-up.')){try{localStorage.removeItem(STORAGE_KEY)}catch(e){}data=defaultData();$('settingsDialog').close();resetWorkForm();$('reviewBox').hidden=true;persistRender();go('home');toast('Lokale administratie gewist.')}});
+renderHolidays();renderAll();
+</script>
+</body>
+</html>
